@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Formulario de publicaciones científicas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#203344;font:18px/1.55 system-ui,sans-serif}main{max-width:780px;margin:24px auto;padding:24px;background:white;border-radius:16px}h1{font-size:1.65rem;line-height:1.2}h2{font-size:1.35rem}label,legend{font-weight:600}label{display:block;margin-top:18px}input:not([type=checkbox]),textarea,select{display:block;width:100%;padding:12px;border:1px solid #8797a5;border-radius:8px;font:inherit;background:white;color:inherit}textarea{min-height:100px}input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-right:8px}small{display:block;color:#465766}button{font:inherit;font-weight:600;padding:12px 20px;border:0;border-radius:8px;background:#16566a;color:white;cursor:pointer;margin:20px 8px 0 0}button.secondary{background:#e5edf0;color:#203344}button:disabled{opacity:.5;cursor:default}fieldset{border:1px solid #aab8c2;border-radius:8px;margin:22px 0;padding:16px}.notice{background:#fff3d4;padding:12px;border-radius:8px}.error{color:#a11919;white-space:pre-wrap} [hidden]{display:none!important}:focus-visible{outline:3px solid #147c9b;outline-offset:3px}@media(max-width:600px){main{margin:0;padding:18px;border-radius:0}}
+</style></head><body><main><header><small>Máster en Investigación en Cuidados de Salud · UCM</small><h1>Tecnologías avanzadas en el calzado de running</h1><p class="notice"><strong>Modo de entrenamiento:</strong> exclusivamente datos ficticios.</p><p id="progress" aria-live="polite">Paso 1 de 4</p></header>
+<!-- Pantalla de información y confirmación -->
+<section id="s1"><h2 tabindex="-1">Información y confirmación</h2><p>Esta herramienta de recogida de datos se ha diseñado como parte del Seminario 2 de Inteligencia Artificial del Máster en Investigación en Cuidados de Salud de la Universidad Complutense de Madrid.</p><p>Su finalidad es registrar información bibliográfica, bibliométrica, temática y metodológica relacionada con la investigación sobre el calzado de running con tecnologías avanzadas, el rendimiento deportivo, la biomecánica del pie y el riesgo de lesiones en corredores adultos.</p><p>La unidad de análisis será la publicación científica y el formulario será cumplimentado por la investigadora. Durante el seminario se utilizarán exclusivamente datos ficticios para comprobar el funcionamiento del formulario, el almacenamiento de los registros y su posterior exportación y análisis.</p><p>Dado el carácter bibliométrico y documental del estudio, no se contempla el reclutamiento de participantes, la realización de intervenciones clínicas ni la recogida de datos personales identificativos o clínicos individuales. Por tanto, el consentimiento informado, la voluntariedad y la retirada de participantes no resultan aplicables al diseño planteado.</p><p>Las consultas relacionadas con la herramienta podrán dirigirse a la investigadora o a la tutora del TFM a través de los canales institucionales correspondientes.</p><p>La utilización posterior de la herramienta con datos reales estará condicionada a la comprobación de los requisitos éticos, legales, técnicos y de protección de datos establecidos por la institución.</p><label><input id="consentimiento" type="checkbox" required>He leído y comprendido la información anterior y confirmo que utilizaré esta herramienta exclusivamente en modo de entrenamiento, introduciendo únicamente datos ficticios.</label><button id="next1" disabled>Continuar</button></section>
+<!-- Código de publicación, no de participante -->
+<section id="s2" hidden><h2 tabindex="-1">Código de la publicación</h2><form id="codeform" autocomplete="off"><label for="codigo">V1. Código único *</label><input id="codigo" name="codigo" required pattern="PUB[0-9]{3,}" placeholder="PUB001" title="PUB seguido de al menos tres dígitos"><small>Asignado por la investigadora. No introduzcas identificadores personales.</small><button type="button" class="secondary" id="back2">Atrás</button><button>Continuar</button></form></section>
+<!-- Variables bibliográficas y temáticas -->
+<section id="s3" hidden><h2 tabindex="-1">Información de la publicación</h2><p>Los campos con * son obligatorios.</p><form id="dataform" autocomplete="off">
+<label for="titulo">V2. Título original *</label><textarea id="titulo" name="titulo" required></textarea><small>Introduce un título ficticio completo.</small>
+<label for="doi">V3. DOI</label><input id="doi" name="doi" placeholder="10.…"><small>Comienza por 10., sin espacios ni https://doi.org/. Déjalo vacío si no consta.</small>
+<label for="anio_publicacion">V4. Año de publicación *</label><input id="anio_publicacion" name="anio_publicacion" type="number" min="1000" step="1" required><small>[PENDIENTE] Límites del periodo del protocolo. Provisionalmente, cuatro dígitos y no futuro.</small>
+<label for="tipo_documento">V5. Tipo de documento *</label><select id="tipo_documento" name="tipo_documento" required><option value="">Selecciona</option><option value="1">Artículo original</option><option value="2">Revisión sistemática</option><option value="3">Revisión narrativa</option><option value="4">Revisión de alcance</option><option value="5">Otro tipo de documento</option><option value="9">No consta</option></select><small>Respeta los criterios de elegibilidad del protocolo.</small>
+<label for="idioma">V6. Idioma principal *</label><select id="idioma" name="idioma" required><option value="">Selecciona</option><option value="1">Inglés</option><option value="2">Español</option><option value="3">Portugués</option><option value="4">Francés</option><option value="5">Alemán</option><option value="6">Italiano</option><option value="7">Otro idioma</option><option value="8">Multilingüe</option><option value="9">No consta</option></select><small>Idioma del texto completo, no del resumen traducido.</small>
+<label for="numero_paginas">V7. Número de páginas</label><input id="numero_paginas" name="numero_paginas" type="number" min="1" step="1"><small>Sin suplementos. Si no consta, deja vacío.</small>
+<label for="autores">V8. Autoría científica ficticia *</label><textarea id="autores" name="autores" required></textarea><small>Usa únicamente etiquetas ficticias de autoría, separadas por punto y coma, en orden de firma. No uses et al. Si no consta, escribe No consta.</small>
+<label for="paises_afiliacion">V9. Países de afiliación</label><textarea id="paises_afiliacion" name="paises_afiliacion"></textarea><small>En español, separados por punto y coma, sin repetir. No corresponde a nacionalidad.</small>
+<label for="revista">V10. Revista científica</label><input id="revista" name="revista"><small>Denominación completa y homogénea, ficticia. Si no consta, deja vacío.</small>
+<fieldset><legend>V11. Dimensiones temáticas *</legend><small>Selecciona al menos una. La opción 9 es exclusiva.</small><label><input type="checkbox" id="dimension_tematica_1" name="dimension_tematica_1">Rendimiento deportivo</label><label><input type="checkbox" id="dimension_tematica_2" name="dimension_tematica_2">Biomecánica del pie</label><label><input type="checkbox" id="dimension_tematica_3" name="dimension_tematica_3">Riesgo de lesiones</label><label><input type="checkbox" id="dimension_tematica_9" name="dimension_tematica_9">Información insuficiente para clasificar</label></fieldset>
+<label for="numero_citas">V12. Número de citas</label><input id="numero_citas" name="numero_citas" type="number" min="0" step="1"><small>Misma fuente y fecha de referencia. No sumar bases de datos. Cero solo si está confirmado; vacío si no consta. [PENDIENTE] Fuente y fecha.</small>
+<p id="error" class="error" role="alert"></p><button type="button" class="secondary" id="back3">Atrás</button><button id="send">Enviar</button></form></section>
+<!-- Confirmación sin reenvío -->
+<section id="s4" hidden><h2 tabindex="-1">Registro guardado correctamente</h2><p>Código de publicación: <strong id="savedcode"></strong></p><p>La información ficticia se ha enviado a Supabase. Puedes cerrar esta página.</p></section></main>
+<!-- Única biblioteca externa: cliente oficial de Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+// CONFIGURACIÓN: sustituye únicamente los dos textos entre comillas.
+const SUPABASE_URL = "https://hjqsaiqrvixbqawxyocm.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_r_Gzb2f676FFDmKpeeFfLw_gZcYWgAP";
+// Navegación y estado temporal: no se guardan respuestas en el dispositivo.
+const $=id=>document.getElementById(id); let sending=false, saved=false;
+function show(n){for(let i=1;i<=4;i++) $('s'+i).hidden=i!==n; $('progress').textContent='Paso '+n+' de 4'; $('s'+n).querySelector('h2').focus();}
+$('consentimiento').addEventListener('change',()=>{$('next1').disabled=!$('consentimiento').checked;});
+$('next1').onclick=()=>{if($('consentimiento').checked)show(2);}; $('back2').onclick=()=>show(1); $('back3').onclick=()=>{if(!sending&&!saved)show(2);};
+$('codeform').onsubmit=e=>{e.preventDefault();if(!saved&&$('consentimiento').checked)show(3);};
+$('anio_publicacion').max=String(new Date().getFullYear());
+// La categoría 9 no puede coexistir con las otras opciones.
+const themes=[1,2,3,9].map(n=>$('dimension_tematica_'+n));
+for(const t of themes)t.addEventListener('change',()=>{if(t.checked){if(t===themes[3])themes.slice(0,3).forEach(x=>x.checked=false);else themes[3].checked=false;}themes[0].setCustomValidity('');});
+// Validaciones adicionales y conversión de campos vacíos a NULL.
+const optional=id=>$(id).value.trim()||null;
+const number=id=>$(id).value===''?null:Number($(id).value);
+for(const id of ['titulo','doi','autores','paises_afiliacion'])$(id).addEventListener('input',()=>$(id).setCustomValidity(''));
+function validate(){
+ for(const id of ['titulo','autores'])$(id).setCustomValidity($(id).value.trim()?'':'Este campo no puede estar vacío.');
+ const doi=$('doi').value; $('doi').setCustomValidity(!doi||(/^10\./.test(doi)&&! /\s/.test(doi))?'':'El DOI debe comenzar por 10. y no contener espacios.');
+ const countries=$('paises_afiliacion').value.split(';').map(x=>x.trim().toLocaleLowerCase('es')).filter(Boolean); $('paises_afiliacion').setCustomValidity(new Set(countries).size===countries.length?'':'No repitas países.');
+ themes[0].setCustomValidity(themes.some(t=>t.checked)&&!(themes[3].checked&&themes.slice(0,3).some(t=>t.checked))?'':'Selecciona al menos una dimensión; la opción 9 es exclusiva.');
+ return $('dataform').reportValidity();
+}
+// Envío exclusivamente mediante INSERT; no se solicita lectura de filas.
+$('dataform').onsubmit=async e=>{e.preventDefault();if(sending||saved)return; $('error').textContent='';if(!validate())return;
+ if(!$('consentimiento').checked||!/^PUB[0-9]{3,}$/.test($('codigo').value)){show(2);return;}
+ if(SUPABASE_URL.startsWith('PEGA_')||SUPABASE_ANON_KEY.startsWith('PEGA_')){$('error').textContent='Falta configurar la URL y la clave pública de Supabase.';return;}
+ const row={codigo:$('codigo').value,titulo:$('titulo').value.trim(),doi:optional('doi'),anio_publicacion:number('anio_publicacion'),tipo_documento:number('tipo_documento'),idioma:number('idioma'),numero_paginas:number('numero_paginas'),autores:$('autores').value.trim(),paises_afiliacion:optional('paises_afiliacion'),revista:optional('revista'),numero_citas:number('numero_citas'),consentimiento:true};
+ for(const t of themes)row[t.id]=t.checked;
+ sending=true;const controls=[...$('dataform').querySelectorAll('input,textarea,select,button')];controls.forEach(x=>x.disabled=true);$('send').textContent='Enviando…';
+ try{if(!window.supabase)throw new Error('biblioteca');const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});const {error}=await client.from('publicaciones').insert(row);if(error)throw error;saved=true;$('savedcode').textContent=row.codigo;$('dataform').reset();$('codeform').reset();$('consentimiento').checked=false;show(4);}
+ catch(err){$('error').textContent=err.code==='23505'?'El código o DOI ya existe. Comprueba el registro en el panel antes de reintentar.':err.code==='42501'?'Supabase ha denegado el envío. Revisa los permisos de inserción.':err.code==='23514'||err.code==='23502'?'Algún dato no cumple las restricciones de la tabla. Revisa los campos.':'No se ha podido confirmar el envío. Comprueba la conexión, la configuración y si el registro aparece en el panel antes de reintentar.';}
+ finally{sending=false;if(!saved){controls.forEach(x=>x.disabled=false);$('send').textContent='Enviar';}}
+};
+// Al volver desde la caché del navegador no se habilita un envío ya confirmado.
+window.addEventListener('pageshow',()=>{if(saved)show(4);});
+</script></body></html>
